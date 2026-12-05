@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>部屋探しの相談｜推し物件記録</title>
-<meta name="description" content="見ていた物件や記事を引き継いで、部屋探しを相談できます（初稿：送信は未実装）。">
+<meta name="description" content="見ていた物件や記事を引き継いで、部屋探しを相談できます。">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="推し物件記録">
 <meta property="og:title" content="部屋探しの相談｜推し物件記録">
-<meta property="og:description" content="見ていた物件や記事を引き継いで、部屋探しを相談できます（初稿：送信は未実装）。">
+<meta property="og:description" content="見ていた物件や記事を引き継いで、部屋探しを相談できます。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdfdfd">
 <link rel="icon" href="assets-logo.svg" type="image/svg+xml">
@@ -18,12 +18,12 @@
 <body>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets-logo.svg" alt="" width="30" height="30"><span><span class="oshi">推し</span>物件記録</span></a>
-<nav class="nav" aria-label="メイン"><a href="bukken-index.html">物件</a><a href="machi-index.html">街・沿線</a><a href="column-index.html">コラム</a><a class="pill" href="soudan-index.html" aria-current="page">相談</a></nav>
+<nav class="nav" aria-label="メイン"><a href="bukken-index.html">物件</a><a href="box-index.html">情報ボックス</a><a class="pill" href="soudan-index.html" aria-current="page">相談</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap"><div class="page-head"><p class="crumbs"><a href="index.html">トップ</a> ／ 部屋探しの相談</p>
 <h1 class="sec"><span class="en">Consult</span><span class="ja">部屋探しの相談</span></h1>
-<p class="sub">見ていた物件や記事を引き継いで、相談内容をまとめます。初稿では送信せず、送る文面のプレビューまでを確認できます。</p></div>
+<p class="sub">見ていた物件や記事を引き継いで、相談内容をまとめます。送る前に、文面をここで確認できます。</p></div>
 <div class="consult">
 <form id="consult-form" novalidate>
 <div class="from" id="from"><div class="k">相談のもと</div><div class="v" id="from-v">指定なし（トップや目次から開いた相談）</div></div>
@@ -39,35 +39,37 @@
 <div class="preview" aria-live="polite">
 <h2 class="sec" style="margin-bottom:14px"><span class="en" style="font-size:20px">Preview</span><span class="ja">送られる文面の確認</span></h2>
 <pre id="preview"></pre>
-<div class="actions"><button class="btn" type="button" disabled title="LINE公式アカウントの正式URLが未設定です">LINEで送る（準備中）</button>
-<button class="btn btn--ghost" type="button" id="copy">文面をコピー</button><span id="copied" class="mute" style="font-size:12.5px"></span></div>
-<p class="warn">LINE公式アカウントの正式URLが未設定のため、この初稿では送信できません。</p>
+<div class="actions"><button class="btn btn--ghost" type="button" id="copy">文面をコピー</button><span id="copied" class="mute" style="font-size:12.5px"></span></div>
+<p class="warn">LINE公式アカウントは準備中です。いまは文面のコピーまでご利用いただけます。</p>
 <div class="desk"><h2>相談窓口</h2>
 <p class="mute" style="font-size:13.5px;margin:0 0 10px">担当：<b>未設定</b>（本番で担当者の名前と顔写真を掲載）</p>
-<ol><li>LINEで相談内容を受け取る</li><li>担当が内容を確認し、空室状況や候補を調べる</li><li>担当からLINEで返信し、内見や次の進め方を相談する</li></ol>
-<p class="mute" style="font-size:12px;margin:10px 0 0">※受付後の流れ・返信までの目安は、運用が決まりしだい差し替えます。</p></div>
+<ol><li>相談内容を受け取る</li><li>担当が内容を確認し、空室状況や候補を調べる</li><li>担当から返信し、内見や次の進め方を相談する</li></ol>
+<p class="mute" style="font-size:12px;margin:10px 0 0">※受付の窓口（LINE・Instagram DM）と返信までの目安は、開設後に差し替えます。</p></div>
 </div>
 </div></div>
+<script type="application/json" id="consult-data">{"catalog": {"OB-001": {"label": "No.001 ひだまり台の窓辺の1K", "sub": "掲載番号 OB-001｜朝の光が入る、机ひとつ分の窓辺", "status": "open"}, "OB-002": {"label": "No.002 あかり坂の台所が明るい1DK", "sub": "掲載番号 OB-002｜台所の窓から、坂の上の夕焼けが見える", "status": "open"}, "OB-003": {"label": "No.003 こもれび公園前の1LDK", "sub": "掲載番号 OB-003｜ベランダの先が、公園の桜並木", "status": "open"}, "OB-004": {"label": "No.004 みずべ通りの天井の高いワンルーム", "sub": "掲載番号 OB-004｜天井が高くて、本棚が似合う白い壁", "status": "closed"}, "OB-005": {"label": "No.005 ゆうなぎの土間つき2K", "sub": "掲載番号 OB-005｜玄関を開けると、土間が小さなアトリエになる", "status": "open"}, "K-001": {"label": "普通借家と定期借家、契約のちがいは「更新」にある", "sub": "不動産情報ボックス｜不動産の法律・契約"}, "C-001": {"label": "写真で気に入った部屋、内見でどこを見る？", "sub": "不動産情報ボックス｜賃貸・お部屋探し"}, "K-002": {"label": "不動産証券化のしくみを、一棟のマンションでたどる", "sub": "不動産情報ボックス｜不動産金融・証券化"}, "K-003": {"label": "家賃はこれから上がる？　数字を見る前に決めておくこと", "sub": "不動産情報ボックス｜不動産市場・賃料動向"}, "C-002": {"label": "通勤は、時間より「乗り換え」で考える？", "sub": "不動産情報ボックス｜賃貸・お部屋探し"}, "C-003": {"label": "窓の向きは、何を基準に選ぶ？", "sub": "不動産情報ボックス｜賃貸・お部屋探し"}, "T-hidamari": {"label": "ひだまり台｜改札から、窓辺の部屋までの道", "sub": "不動産情報ボックス｜エリア・街・沿線"}, "T-akarizaka": {"label": "あかり坂｜坂の上の商店街と、夕焼けの台所", "sub": "不動産情報ボックス｜エリア・街・沿線"}}, "oa": ""}</script>
 </main>
 <footer class="site-foot"><div class="wrap">
 <div><b class="oshi">推し</b>物件記録<br>公開プレビュー。掲載している物件・写真・相談窓口はすべて架空の見本です。</div>
-<nav aria-label="フッター"><a href="index.html">トップ</a><a href="picks-index.html">過去の号</a><a href="bukken-index.html">物件の記録</a><a href="machi-index.html">街・沿線</a><a href="column-index.html">コラム</a><a href="soudan-index.html">部屋探しの相談</a></nav>
+<nav aria-label="フッター"><a href="index.html">トップ</a><a href="picks-index.html">過去の号</a><a href="bukken-index.html">物件の記録</a><a href="box-index.html">不動産情報ボックス</a><a href="soudan-index.html">部屋探しの相談</a></nav>
 </div></footer>
 <script>
 (function(){
-var CATALOG={"OB-001": {"label": "No.001 ひだまり台の窓辺の1K", "sub": "掲載番号 OB-001｜朝の光が入る、机ひとつ分の窓辺", "status": "open"}, "OB-002": {"label": "No.002 あかり坂の台所が明るい1DK", "sub": "掲載番号 OB-002｜台所の窓から、坂の上の夕焼けが見える", "status": "open"}, "OB-003": {"label": "No.003 こもれび公園前の1LDK", "sub": "掲載番号 OB-003｜ベランダの先が、公園の桜並木", "status": "open"}, "OB-004": {"label": "No.004 みずべ通りの天井の高いワンルーム", "sub": "掲載番号 OB-004｜天井が高くて、本棚が似合う白い壁", "status": "closed"}, "OB-005": {"label": "No.005 ゆうなぎの土間つき2K", "sub": "掲載番号 OB-005｜玄関を開けると、土間が小さなアトリエになる", "status": "open"}, "T-hidamari": {"label": "ひだまり台｜改札から、窓辺の部屋までの道", "sub": "街・沿線の記事"}, "T-akarizaka": {"label": "あかり坂｜坂の上の商店街と、夕焼けの台所", "sub": "街・沿線の記事"}, "C-001": {"label": "写真で気に入った部屋、内見でどこを見る？", "sub": "コラム"}, "C-002": {"label": "通勤は、時間より「乗り換え」で考える？", "sub": "コラム"}, "C-003": {"label": "窓の向きは、何を基準に選ぶ？", "sub": "コラム"}};
+var D=JSON.parse(document.getElementById('consult-data').textContent),CATALOG=D.catalog;
 var LABEL={vacancy:'この物件の空室・内見を相談',similar:'この部屋に似た物件を探してほしい',area:'エリアや条件から相談'};
+var STATUS={open:'募集中',applied:'申込あり',closed:'募集終了',unknown:'募集状況 未確認'};
 var q=new URLSearchParams(location.search),ref=q.get('ref'),type=q.get('type');
 var item=ref&&CATALOG[ref]?CATALOG[ref]:null;
 var $=function(id){return document.getElementById(id)};
-if(item){$('from-v').innerHTML='';var b=document.createElement('span');b.textContent=item.label;var s=document.createElement('small');s.textContent=item.sub;$('from-v').append(b,s);}
+if(item){$('from-v').innerHTML='';var b=document.createElement('span');b.textContent=item.label;var s=document.createElement('small');s.textContent=item.sub+(item.status?'｜'+STATUS[item.status]:'');$('from-v').append(b,s);}
 if(type&&LABEL[type])$('f-type').value=type;else if(!item)$('f-type').value='area';
 function v(id){return $(id).value.trim()||'（未記入）'}
 function render(){
  var lines=['【推し物件記録から相談】','相談の種類：'+LABEL[$('f-type').value]];
  if(item)lines.push('見ていたページ：'+item.label,(ref.indexOf('OB-')===0?'掲載番号：'+ref:'記事：'+item.sub));
  lines.push('お名前：'+v('f-name'),'入居したい時期：'+v('f-when'),'ご予算：'+v('f-budget'),'希望・質問：'+v('f-note'));
- $('preview').textContent=lines.join('\n');
+ var t=lines.join('\n');$('preview').textContent=t;
+ if(D.oa&&$('line'))$('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(D.oa)+'/?'+encodeURIComponent(t);
 }
 ['f-type','f-name','f-when','f-budget','f-note'].forEach(function(id){$(id).addEventListener('input',render)});
 $('copy').addEventListener('click',function(){

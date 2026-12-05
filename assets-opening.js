@@ -2,8 +2,11 @@
    ①閉じた本と鉛筆 → ②鉛筆が浮く → ③背を支点に本が開く → ④鉛筆が書き始める
    → ⑤見開きに「推し物件きろく」と書いて下線 → ⑥鉛筆が右下に戻り、見開きで止まる。
    表紙・左ページ・右ページは同じ輪郭を共有するので、開く途中で本の大きさや形が変わらない。
-   ?t=秒 を付けると、その瞬間の静止画で止まる（確認用）。
-   再生中もページは普通にスクロールできる（全画面を覆う固定レイヤーは使わない）。 */
+   v4：時間で自動再生せず、スクロールした量で進む。止めればその場で止まり、戻せば巻き戻る。
+   見開きのあと、本が少し上へ引き、中からコピーが現れる。そのまま5選へ流れる。
+   ・スクロールは奪わない（sticky で画面に留めるだけ）。速いスクロールでも跳ねないよう、表示値は毎フレーム滑らかに追う。
+   ・動きを減らす設定：最初から見開き＋コピーの完成形。留めずに普通にスクロール。
+   ・?t=秒（0〜7.6）と &k=0〜1（コピーの出具合）で、その瞬間の静止画にできる（確認用）。 */
 (function () {
   var svg = document.getElementById('opening');
   if (!svg) return;
@@ -80,31 +83,77 @@
     pencil.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + tilt.toFixed(2) + ') scale(' + sc.toFixed(3) + ')');
   }
 
-  var hero = document.getElementById('hero');
-  function done(on) { if (hero) hero.classList.toggle('done', on); }
+  var hero = $('hero'), pin = hero && hero.querySelector('.hero-pin');
+  var copy = $('hero-copy'), stage = $('stage');
+  if (!hero || !pin) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var q = new URLSearchParams(location.search), stillT = q.get('t'), stillK = q.get('k');
 
-  var raf = 0;
-  function play() {
-    cancelAnimationFrame(raf);
-    done(false);
-    var start = performance.now();
-    (function tick(now) {
-      var t = (now - start) / 1000;
-      draw(t);
-      if (t < END) raf = requestAnimationFrame(tick); else done(true);
-    })(start);
+  // スクロール量（0〜1）の配分：開く〜書く〜鉛筆が戻るまで 0〜.68、コピーが現れる .72〜.92、残りは余韻
+  var OPEN_END = 0.68, COPY_A = 0.72, COPY_B = 0.92;
+  var geo = null;
+
+  // 本（SVG の描画範囲）とコピーが重ならない位置・大きさを測る
+  function measure2() {
+    var keep = svg.style.transform; svg.style.transform = '';
+    var ph = pin.clientHeight, sv = svg.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+    svg.style.transform = keep;
+    var m = Math.min(sv.width / 890, sv.height / 574), ch = 574 * m;
+    var center = sv.top - pr.top + sv.height / 2;
+    var copyH = copy ? copy.offsetHeight : 0;
+    var top = 12, bottom = ph - copyH - 20;
+    var avail = Math.max(80, bottom - top);
+    var s = Math.min(1, avail / ch);
+    var target = top + Math.min(avail, ch * s) / 2 + Math.max(0, (avail - ch * s) * 0.35);
+    // 閉じた本は、画面の高さに余裕があるとき（スマホ・タブレット縦）だけ少し大きく見せ、開くにつれて引く
+    var z0 = Math.max(1, Math.min(1.35, sv.height / (ch * 0.95)));
+    geo = { s: s, ty: target - center, z0: z0 };
   }
 
-  var still = new URLSearchParams(location.search).get('t');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(u) {
+    var t = END * clamp(u / OPEN_END);
+    var k = ease((u - COPY_A) / (COPY_B - COPY_A));
+    if (stillT !== null) { t = parseFloat(stillT) || 0; k = stillK !== null ? clamp(parseFloat(stillK) || 0) : (t >= END ? 1 : 0); }
+    draw(t);
+    if (!geo) measure2();
+    var zoom = 1 + (geo.z0 - 1) * (1 - phase(t, 0.15, 1.2));   // 鉛筆が浮ききる前に戻す（右端で切れない）
+    var s = zoom * (1 - (1 - geo.s) * k);
+    svg.style.transform = 'translate3d(0,' + (geo.ty * k).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+    if (copy) copy.style.setProperty('--k', k.toFixed(3));
+    hero.classList.toggle('scrolled', u > 0.03);
+    hero.classList.toggle('done', k > 0.98);
+  }
+
+  if (reduce) {
+    hero.classList.add('static');
+    var settle = function () { geo = null; draw(END); svg.style.transform = ''; if (copy) copy.style.setProperty('--k', 1); hero.classList.add('done'); };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { measure(); settle(); });
+    settle();
+    return;
+  }
+
+  var shown = 0, raf = 0, last = 0;
+  function progress() {
+    var hold = hero.offsetHeight - pin.offsetHeight;
+    return hold > 0 ? clamp((window.scrollY || window.pageYOffset) / hold) : 0;
+  }
+  function frame(now) {
+    raf = 0;
+    var goal = progress();
+    var dt = last ? Math.min(64, now - last) : 16.7; last = now;
+    var follow = 1 - Math.pow(1 - 0.16, dt / 16.7);   // 60fps で 1フレーム 16% ずつ追う
+    shown += (goal - shown) * follow;
+    if (Math.abs(goal - shown) < 0.0005) shown = goal;
+    apply(shown);
+    if (shown !== goal) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  draw(0);
-  ready.then(function () {
-    measure();
-    if (still !== null) { var ts = parseFloat(still) || 0; draw(ts); done(ts >= END); }
-    else if (reduce) { draw(END); done(true); }
-    else play();
-  });
-  var again = $('op-again');
-  if (again) again.addEventListener('click', function () { if (reduce) { draw(END); done(true); } else play(); });
+  shown = progress();
+  apply(shown);
+  ready.then(function () { measure(); geo = null; apply(shown); });
+  window.addEventListener('scroll', kick, { passive: true });
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { geo = null; apply(shown); }, 120); });
 })();
