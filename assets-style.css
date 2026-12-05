@@ -45,7 +45,6 @@ img,svg{max-width:100%}
 .sec--ja .en{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .rule{border:0;border-top:1px solid var(--line);margin:0}
 section.block{padding:clamp(40px,6vw,80px) 0}
-.hero + section.block{padding-top:clamp(8px,2vw,24px)}
 section.block + section.block{border-top:1px solid var(--line)}
 
 /* ---------- buttons ---------- */
@@ -62,18 +61,32 @@ section.block + section.block{border-top:1px solid var(--line)}
 .arrow{display:inline-block;transition:transform .2s}
 a:hover .arrow{transform:translateX(4px)}
 
-/* ---------- hero / opening ---------- */
-.hero{padding:clamp(8px,2.5vw,28px) 0 clamp(28px,4vw,48px)}
-.hero .wrap{display:grid;gap:clamp(12px,2vw,24px);align-items:center}
-@media (min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px}.hero-copy{order:-1}}
-.stage{max-width:680px;width:100%;margin:0 auto}
-@media (min-width:600px) and (max-width:959px){.stage{max-width:540px}}
-.stage svg{display:block;width:100%;height:auto;max-height:62svh;overflow:visible}
-.replay{display:block;margin:2px 0 0 auto;font:inherit;font-size:12px;color:var(--mute);background:none;border:0;cursor:pointer;padding:4px 0;border-bottom:1px solid var(--line);transition:color .2s}
+/* ---------- hero / opening（初回表示は本と鉛筆だけで画面一面） ---------- */
+.hero{position:relative;overflow-x:clip;height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:360px;
+  display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage{min-height:0;padding:clamp(12px,3vh,40px) clamp(6px,3vw,40px) 0}
+.stage svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-foot{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:8px 20px clamp(14px,3vh,28px);min-height:72px}
+.cue{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--mute);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  opacity:0;transform:translateY(-6px);transition:opacity .9s ease,transform .9s ease}
+.cue .ja{font-size:10.5px;letter-spacing:.12em;text-transform:none}
+.cue i{position:relative;display:block;width:1px;height:28px;background:var(--line);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--roof);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{top:-40%}70%,100%{top:100%}}
+.hero.done .cue{opacity:1;transform:none}
+.hero.scrolled .cue{opacity:0}
+.cue:hover{color:var(--ink)}
+.replay{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(14px,3vh,28px);font:inherit;font-size:11.5px;color:var(--mute);background:none;border:0;cursor:pointer;padding:4px 0;border-bottom:1px solid var(--line);transition:color .2s,opacity .6s;opacity:0}
+.hero.done .replay{opacity:1}
 .replay:hover{color:var(--ink)}
+.concept{padding:clamp(56px,10vh,120px) 0 clamp(40px,6vw,72px)}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
-.hero h1{font-size:clamp(20px,2.4vw,30px);line-height:1.6;font-weight:600;margin:0;letter-spacing:.02em}
-.hero p.lead{margin:12px 0 0;color:var(--mute);max-width:30em}
+.concept h1{font-size:clamp(22px,3vw,34px);line-height:1.6;font-weight:600;margin:0;letter-spacing:.02em}
+.concept p.lead{margin:14px 0 0;color:var(--mute);max-width:32em}
+/* スクロールで立ち上がる（JSが有効なときだけ隠す） */
+.js [data-rise]{opacity:0;transform:translateY(28px);transition:opacity .9s ease var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.js [data-rise].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-rise]{opacity:1;transform:none}.cue,.replay{opacity:1;transform:none}.cue i::after{display:none}}
 .draft-note{display:inline-block;margin-top:16px;font-size:12px;color:var(--roof);border:1px solid var(--line);border-radius:4px;padding:2px 10px;background:var(--paper)}
 
 /* ---------- picks ---------- */
@@ -204,3 +217,4 @@ a:hover .arrow{transform:translateX(4px)}
 .site-foot a:hover{color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.concept + .block{border-top:1px solid var(--line)}

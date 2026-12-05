@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#fdfdfd">
 <link rel="icon" href="assets-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets-style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -21,8 +22,8 @@
 <nav class="nav" aria-label="メイン"><a href="bukken-index.html">物件</a><a href="machi-index.html">街・沿線</a><a href="column-index.html">コラム</a><a class="pill" href="soudan-index.html">相談</a></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-<div class="stage"><svg id="opening" viewBox="150 40 800 560" role="img" aria-labelledby="op-label">
+<section class="hero" id="hero" aria-label="オープニング">
+<div class="stage"><svg id="opening" viewBox="105 26 890 574" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="op-label">
 <title id="op-label">家の絵の本が開き、鉛筆が見開きに「推し物件きろく」と書く</title>
 <defs><radialGradient id="g-paper" cx="40%" cy="40%" r="77%"><stop stop-color="#fdf6e8"/><stop offset="1" stop-color="#fbf2e2"/></radialGradient>
 <linearGradient id="g-spine" x2="100%" y2="0%"><stop stop-color="#fbecd7"/><stop offset="1" stop-color="#f4dbb7"/></linearGradient>
@@ -58,42 +59,46 @@
 <path fill="#fff5df" d="M1045 824C1056 808 1071 807 1085 819C1098 831 1101 851 1093 862C1085 874 1074 856 1066 851C1055 844 1034 838 1045 824Z"/>
 <path fill="#fff4df" d="M824 1056C834 1042 852 1043 863 1053C876 1065 875 1081 870 1092L822 1115C817 1111 813 1107 809 1102C813 1085 817 1067 824 1056Z"/>
 <path fill="#f3c780" d="M786 1106C799 1099 815 1106 825 1118C829 1123 831 1128 832 1134C812 1144 796 1151 786 1141C779 1134 780 1122 786 1106Z"/></g></g>
-</svg><button class="replay" id="op-again" type="button">もう一度ひらく</button></div>
-<div class="hero-copy">
+</svg></div>
+<div class="hero-foot"><a class="cue" href="#concept" aria-label="下へスクロール">Scroll<span class="ja">下へ</span><i></i></a>
+<button class="replay" id="op-again" type="button">もう一度ひらく</button></div>
+</section>
+
+<section class="concept" id="concept"><div class="wrap" data-rise>
 <p class="eyebrow">Oshi Bukken Kiroku</p>
 <h1>表紙を開くと、<br>誰かにすすめたくなる部屋がある。</h1>
 <p class="lead">気になる部屋と、そこを推したくなった理由を一軒ずつ書き留める、賃貸と街の記録です。</p>
 <span class="draft-note">初稿：掲載物件・写真はすべて架空の見本です</span>
-</div></div></section>
+</div></section>
 
 <section class="block" id="picks"><div class="wrap">
-<div class="issue"><h2 class="sec sec--ja"><span class="en">Weekly Picks</span><span class="ja">今週の<span class="oshi">推し</span>物件5選</span></h2>
+<div class="issue" data-rise><h2 class="sec sec--ja"><span class="en">Weekly Picks</span><span class="ja">今週の<span class="oshi">推し</span>物件5選</span></h2>
 <p class="issue-meta"><span>No.01｜2026年12月 第1週（見本）</span><a class="text-link" href="picks-index.html">過去の号 <span class="arrow">→</span></a></p></div>
-<ol class="picks"><li class="pick"><a href="bukken-001.html">
+<ol class="picks"><li class="pick" data-rise style="--d:120ms"><a href="bukken-001.html">
 <div class="ph" style="--tone:#f3e6d1" role="img" aria-label="写真 差し替え枠"><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#a36c43" stroke-width="2.4" stroke-linecap="round"><path d="M20 44 60 14l40 30"/><rect x="30" y="40" width="60" height="44" rx="3"/><path d="M60 40v44M30 62h60" stroke="#74916e"/><path d="M14 90h92" stroke="#e2bf96"/></svg><span class="tag">見本</span><span class="cap">写真 差し替え枠</span></div>
 <div class="body"><span class="num">No.001</span>
 <h3>朝の光が入る、机ひとつ分の窓辺</h3>
 <p class="spec"><span><b>7.2万円</b></span><span>1K</span><span>ひだまり台駅 徒歩7分</span></p>
 <span class="more">詳しく見る <span class="arrow">→</span></span></div></a></li>
-<li class="pick"><a href="bukken-002.html">
+<li class="pick" data-rise style="--d:210ms"><a href="bukken-002.html">
 <div class="ph" style="--tone:#e6ede0" role="img" aria-label="写真 差し替え枠"><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#a36c43" stroke-width="2.4" stroke-linecap="round"><path d="M20 44 60 14l40 30"/><rect x="30" y="40" width="60" height="44" rx="3"/><path d="M60 40v44M30 62h60" stroke="#74916e"/><path d="M14 90h92" stroke="#e2bf96"/></svg><span class="tag">見本</span><span class="cap">写真 差し替え枠</span></div>
 <div class="body"><span class="num">No.002</span>
 <h3>台所の窓から、坂の上の夕焼けが見える</h3>
 <p class="spec"><span><b>8.6万円</b></span><span>1DK</span><span>あかり坂駅 徒歩5分</span></p>
 <span class="more">詳しく見る <span class="arrow">→</span></span></div></a></li>
-<li class="pick"><a href="bukken-003.html">
+<li class="pick" data-rise style="--d:300ms"><a href="bukken-003.html">
 <div class="ph" style="--tone:#f5e8dc" role="img" aria-label="写真 差し替え枠"><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#a36c43" stroke-width="2.4" stroke-linecap="round"><path d="M20 44 60 14l40 30"/><rect x="30" y="40" width="60" height="44" rx="3"/><path d="M60 40v44M30 62h60" stroke="#74916e"/><path d="M14 90h92" stroke="#e2bf96"/></svg><span class="tag">見本</span><span class="cap">写真 差し替え枠</span></div>
 <div class="body"><span class="num">No.003</span>
 <h3>ベランダの先が、公園の桜並木</h3>
 <p class="spec"><span><b>9.8万円</b></span><span>1LDK</span><span>こもれび公園前駅 徒歩9分</span></p>
 <span class="more">詳しく見る <span class="arrow">→</span></span></div></a></li>
-<li class="pick"><a href="bukken-004.html">
+<li class="pick" data-rise style="--d:390ms"><a href="bukken-004.html">
 <div class="ph" style="--tone:#ebeedd" role="img" aria-label="写真 差し替え枠"><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#a36c43" stroke-width="2.4" stroke-linecap="round"><path d="M20 44 60 14l40 30"/><rect x="30" y="40" width="60" height="44" rx="3"/><path d="M60 40v44M30 62h60" stroke="#74916e"/><path d="M14 90h92" stroke="#e2bf96"/></svg><span class="tag">見本</span><span class="cap">写真 差し替え枠</span></div>
 <div class="body"><span class="num">No.004　募集終了</span>
 <h3>天井が高くて、本棚が似合う白い壁</h3>
 <p class="spec"><span><b>6.9万円</b></span><span>ワンルーム</span><span>みずべ通り駅 徒歩4分</span></p>
 <span class="more">詳しく見る <span class="arrow">→</span></span></div></a></li>
-<li class="pick"><a href="bukken-005.html">
+<li class="pick" data-rise style="--d:480ms"><a href="bukken-005.html">
 <div class="ph" style="--tone:#f2e3cc" role="img" aria-label="写真 差し替え枠"><svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#a36c43" stroke-width="2.4" stroke-linecap="round"><path d="M20 44 60 14l40 30"/><rect x="30" y="40" width="60" height="44" rx="3"/><path d="M60 40v44M30 62h60" stroke="#74916e"/><path d="M14 90h92" stroke="#e2bf96"/></svg><span class="tag">見本</span><span class="cap">写真 差し替え枠</span></div>
 <div class="body"><span class="num">No.005</span>
 <h3>玄関を開けると、土間が小さなアトリエになる</h3>
@@ -101,7 +106,7 @@
 <span class="more">詳しく見る <span class="arrow">→</span></span></div></a></li></ol>
 </div></section>
 
-<section class="block" id="contents"><div class="wrap">
+<section class="block" id="contents"><div class="wrap" data-rise>
 <h2 class="sec"><span class="en">Contents</span><span class="ja">目次</span></h2>
 <ul class="toc"><li><a href="bukken-index.html"><span class="n">01</span><span class="t">物件の記録<small>Records</small></span><span class="arrow">→</span><span class="d">推したくなった理由と一緒に、一軒ずつ。</span></a></li>
 <li><a href="machi-index.html"><span class="n">02</span><span class="t">街・沿線<small>Towns</small></span><span class="arrow">→</span><span class="d">駅から家までの道、買い物、通勤。街の物件へつながる記事。</span></a></li>
@@ -114,5 +119,6 @@
 <nav aria-label="フッター"><a href="index.html">トップ</a><a href="picks-index.html">過去の号</a><a href="bukken-index.html">物件の記録</a><a href="machi-index.html">街・沿線</a><a href="column-index.html">コラム</a><a href="soudan-index.html">部屋探しの相談</a></nav>
 </div></footer>
 <script src="assets-opening.js"></script>
+<script src="assets-rise.js"></script>
 </body>
 </html>

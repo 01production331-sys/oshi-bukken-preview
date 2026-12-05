@@ -2,7 +2,8 @@
    ①閉じた本と鉛筆 → ②鉛筆が浮く → ③背を支点に本が開く → ④鉛筆が書き始める
    → ⑤見開きに「推し物件きろく」と書いて下線 → ⑥鉛筆が右下に戻り、見開きで止まる。
    表紙・左ページ・右ページは同じ輪郭を共有するので、開く途中で本の大きさや形が変わらない。
-   ?t=秒 を付けると、その瞬間の静止画で止まる（確認用）。 */
+   ?t=秒 を付けると、その瞬間の静止画で止まる（確認用）。
+   再生中もページは普通にスクロールできる（全画面を覆う固定レイヤーは使わない）。 */
 (function () {
   var svg = document.getElementById('opening');
   if (!svg) return;
@@ -61,7 +62,7 @@
       var k = phase(t, a, b);
       x = mix(x, X, k); y = mix(y, Y, k) - (arc || 0) * Math.sin(Math.PI * k);
     }
-    move(0.45, 1.35, 838, 236, 26);                 // ② そっと浮く
+    move(0.45, 1.35, 830, 250, 26);                 // ② そっと浮く
     var bob = t > 1.35 && t < 3.0 ? Math.sin((t - 1.35) * 3.2) * 4 : 0; y += bob;
     move(3.0, 3.75, x0, box.y + box.height * 0.6, 40); // 書き始めの位置へ
     if (t >= 3.75) {
@@ -79,14 +80,18 @@
     pencil.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + tilt.toFixed(2) + ') scale(' + sc.toFixed(3) + ')');
   }
 
+  var hero = document.getElementById('hero');
+  function done(on) { if (hero) hero.classList.toggle('done', on); }
+
   var raf = 0;
   function play() {
     cancelAnimationFrame(raf);
+    done(false);
     var start = performance.now();
     (function tick(now) {
       var t = (now - start) / 1000;
       draw(t);
-      if (t < END) raf = requestAnimationFrame(tick);
+      if (t < END) raf = requestAnimationFrame(tick); else done(true);
     })(start);
   }
 
@@ -96,10 +101,10 @@
   draw(0);
   ready.then(function () {
     measure();
-    if (still !== null) draw(parseFloat(still) || 0);
-    else if (reduce) draw(END);
+    if (still !== null) { var ts = parseFloat(still) || 0; draw(ts); done(ts >= END); }
+    else if (reduce) { draw(END); done(true); }
     else play();
   });
   var again = $('op-again');
-  if (again) again.addEventListener('click', function () { reduce ? draw(END) : play(); });
+  if (again) again.addEventListener('click', function () { if (reduce) { draw(END); done(true); } else play(); });
 })();
