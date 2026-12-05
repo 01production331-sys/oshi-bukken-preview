@@ -98,10 +98,14 @@
     var keep = svg.style.transform; svg.style.transform = '';
     var ph = pin.clientHeight, sv = svg.getBoundingClientRect(), pr = pin.getBoundingClientRect();
     svg.style.transform = keep;
-    var m = Math.min(sv.width / 890, sv.height / 574), ch = 574 * m;
+    var m = Math.min(sv.width / 890, sv.height / 574), ch = 574 * m * 1.04;
     var center = sv.top - pr.top + sv.height / 2;
-    var copyH = copy ? copy.offsetHeight : 0;
-    var top = 12, bottom = ph - copyH - 20;
+    // コピーの実際の上端（下の余白・案内の高さも含めて）から逆算し、本と鉛筆が文字に重ならない範囲を決める
+    var keepC = copy ? copy.style.transform : '';
+    if (copy) copy.style.transform = 'none';
+    var copyTop = copy ? copy.getBoundingClientRect().top - pr.top : ph;
+    if (copy) copy.style.transform = keepC;
+    var top = 12, bottom = copyTop - 24;
     var avail = Math.max(80, bottom - top);
     var s = Math.min(1, avail / ch);
     var target = top + Math.min(avail, ch * s) / 2 + Math.max(0, (avail - ch * s) * 0.35);

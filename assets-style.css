@@ -68,7 +68,7 @@ a:hover .arrow{transform:translateX(4px)}
 .hero{position:relative;overflow-x:clip;--hold:0px}
 .js .hero:not(.static){--hold:150vh;--hold:150svh;height:calc(100vh - var(--head) + var(--hold));height:calc(100svh - var(--head) + var(--hold))}
 .hero-pin{position:relative}
-.js .hero:not(.static) .hero-pin{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:420px;overflow:hidden}
+.js .hero:not(.static) .hero-pin{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:300px;overflow:hidden}
 .stage{padding:clamp(12px,3vh,40px) clamp(6px,3vw,40px) 0;height:min(74vh,720px);height:min(74svh,720px)}
 .js .hero:not(.static) .stage{position:absolute;inset:0 0 72px;height:auto}
 .stage svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;will-change:transform}
@@ -82,6 +82,10 @@ a:hover .arrow{transform:translateX(4px)}
 .hero-copy .eyebrow{margin-bottom:6px}
 .hero-copy h1{font-size:clamp(22px,3vw,34px);line-height:1.6;font-weight:600;margin:0;letter-spacing:.02em}
 .hero-copy .lead{margin:12px 0 0;color:var(--mute);max-width:32em;font-size:14.5px}
+/* 背の低い画面（横向きのスマホ、Safari のバーが出た小さい iPhone など）：説明文を省き、見出しを小さくして本の大きさを保つ */
+@media (max-height:620px){.js .hero:not(.static) .hero-copy .lead,.js .hero:not(.static) .hero-copy .draft-note{display:none}
+  .js .hero:not(.static) .hero-copy h1{font-size:clamp(18px,2.4vw,24px)}
+  .js .hero:not(.static) .hero-copy{bottom:clamp(52px,9vh,72px)}}
 .hero-foot{display:flex;justify-content:center;align-items:flex-end;padding:8px 20px clamp(14px,3vh,28px);min-height:72px}
 .js .hero:not(.static) .hero-foot{position:absolute;left:0;right:0;bottom:0}
 .cue{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--mute);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
