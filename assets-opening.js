@@ -1,4 +1,4 @@
-/* 推し物件きろく｜オープニング（動画版 v7）
+/* 推し物件きろく｜オープニング（動画版 v7、v8.1 でゆっくりに）
    動画「推し物件きろく_オープニング」（閉じた本 → 表紙が開く → 鉛筆が書く → 下線 → 鉛筆が戻る）を、
    スクロールした量に合わせて再生位置を進める。止めればその場で止まり、戻せば巻き戻る。自動再生はしない。
    ・スクロールは奪わない（sticky で画面に留めるだけ）。表示値は毎フレーム滑らかに追うので、速いスクロールでも跳ねない。
@@ -22,8 +22,11 @@
   // 動画の中で本（鉛筆を含む）が占める縦の範囲（全コマの外接。実測値）
   var BOOK = { wide: { top: 0.12, bottom: 0.912 }, tall: { top: 0.293, bottom: 0.72 } };
   var SIZE = { wide: [1920, 1080], tall: [1080, 1350] };
-  // スクロール量（0〜1）の配分：動画 0〜.70、見出しが現れる .74〜.92、残りは余韻
-  var PLAY_END = 0.70, COPY_A = 0.74, COPY_B = 0.92;
+  // スクロール量（0〜1）の配分：動画 0〜.78、見出しが現れる .82〜.95、残りは余韻
+  // v8.1：動画を最後まで進めるのに約2.3画面分のスクロール（以前は約1画面）。
+  var PLAY_END = 0.78, COPY_A = 0.82, COPY_B = 0.95;
+  // 速く指を動かしても、動画が元の速さの MAX_RATE 倍を超えて進まない（戻すときも同じ）。余りはあとからふわっと追う。
+  var MAX_RATE = 1.5;
 
   var kind = '', geo = null, duration = 0;
 
@@ -110,8 +113,14 @@
     raf = 0;
     var goal = progress();
     var dt = last ? Math.min(64, now - last) : 16.7; last = now;
-    var follow = 1 - Math.pow(1 - 0.16, dt / 16.7);   // 60fps で 1フレーム 16% ずつ追う
-    shown += (goal - shown) * follow;
+    var follow = 1 - Math.pow(1 - 0.10, dt / 16.7);   // 60fps で 1フレーム 10% ずつ追う（やわらかく）
+    var step = (goal - shown) * follow;
+    // 動画の区間では、1フレームで進める量を「元の速さ × MAX_RATE」までに抑える
+    if (duration && shown < PLAY_END + 0.01) {
+      var maxStep = MAX_RATE * (PLAY_END / duration) * (dt / 1000);
+      step = Math.max(-maxStep, Math.min(maxStep, step));
+    }
+    shown += step;
     if (Math.abs(goal - shown) < 0.0005) shown = goal;
     apply(shown);
     if (shown !== goal) raf = requestAnimationFrame(frame); else last = 0;

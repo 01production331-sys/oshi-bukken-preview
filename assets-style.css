@@ -69,7 +69,7 @@ a:hover .arrow{transform:translateX(4px)}
    JS 有効・動きを減らさない：hero を画面より --hold だけ高くし、.hero-pin を sticky で留める。
    進み具合は opening.js が計算（SVG の transform と --k）。スクロールそのものは奪わない。 */
 .hero{position:relative;overflow-x:clip;--hold:0px}
-.js .hero:not(.static){--hold:150vh;--hold:150svh;height:calc(100vh - var(--head) + var(--hold));height:calc(100svh - var(--head) + var(--hold))}
+.js .hero:not(.static){--hold:300vh;--hold:300svh;height:calc(100vh - var(--head) + var(--hold));height:calc(100svh - var(--head) + var(--hold))}
 .hero-pin{position:relative}
 .js .hero:not(.static) .hero-pin{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:300px;overflow:hidden}
 .stage{padding:clamp(12px,3vh,40px) clamp(6px,3vw,40px) 0;height:min(74vh,720px);height:min(74svh,720px)}
