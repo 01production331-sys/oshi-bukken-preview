@@ -1,4 +1,4 @@
-/* 推し物件記録｜不動産情報ボックスの絞り込み・検索・並べ替え・段階表示
+/* 推し物件きろく｜不動産情報ボックスの絞り込み・検索・並べ替え・段階表示
    - データはページ内の #kb-data（公開記事だけ。build.py が書き出す）。
    - カテゴリー（1つ）× タグ（複数・すべて含む／どれかを含む）× キーワード（タイトル・要約・タグ・カテゴリー・本文）。
    - キーワードは全角半角・大文字小文字・ひらがなカタカナの違いを吸収して部分一致。空白で区切ると「すべて含む」。
@@ -127,7 +127,7 @@
     if (st.q.trim()) p.set('q', st.q.trim());
     if (st.sort === 'old') p.set('sort', 'old');
     var s = p.toString();
-    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (err) { /* アプリ内表示などで URL を書き換えられないときは、条件の保存だけ省く */ }
   }
 
   function update(keepShown) {
