@@ -1,4 +1,4 @@
-/* 推し物件きろく｜オープニング（動画版 v7、v8.1 でゆっくりに、v8.2 でスクロールに密着）
+/* 推し物件きろく｜オープニング（動画版 v7、v8.1 でゆっくりに、v8.2 でスクロールに密着、v8.3 で見出しは鉛筆が止まってから、v8.4 で表紙をゆっくり開く）
    動画「推し物件きろく_オープニング」（閉じた本 → 表紙が開く → 鉛筆が書く → 下線 → 鉛筆が戻る）を、
    スクロールした量に合わせて再生位置を進める。止めればその場で止まり、戻せば巻き戻る。自動再生はしない。
    ・スクロールは奪わない（sticky で画面に留めるだけ）。表示値は毎フレーム滑らかに追うので、速いスクロールでも跳ねない。
@@ -24,7 +24,27 @@
   var SIZE = { wide: [1920, 1080], tall: [1080, 1350] };
   // スクロール量（0〜1）の配分：動画 0〜.78、見出しが現れる .82〜.95、残りは余韻
   // v8.1：動画を最後まで進めるのに約2.3画面分のスクロール（以前は約1画面）。
-  var PLAY_END = 0.78, COPY_A = 0.82, COPY_B = 0.95;
+  var PLAY_END = 0.78, COPY_A = 0.84, COPY_B = 0.96;
+  // v8.3：鉛筆が右下に戻りきる動画の時刻（実測。最後に動きがあるコマ）。
+  // 見出しはスクロール量だけでなく、画面に出ている動画がこの時刻を過ぎてから出す（PC で絵の切り替えが遅れても先に出ない）。
+  var PEN_DONE = { wide: 12.35, tall: 12.2 };
+  var kShown = 0, kGoal = 0;
+  // v8.4：表紙が開く区間（動画 1.05〜3.05 秒、実測）は、ほかの約2.6倍のスクロール距離を使ってゆっくり開く。
+  // [動画の開始秒, 終了秒, 重み]。重みが大きいほど、同じだけ進むのに多くスクロールする。
+  var PACE = [[0, 1.05, 1], [1.05, 3.05, 2.6], [3.05, Infinity, 1]];
+  function videoTime(p) {          // p：動画区間のスクロール進み具合（0〜1）→ 動画の秒
+    var end = duration - 0.04, total = 0, i, a, b;
+    for (i = 0; i < PACE.length; i++) { a = PACE[i][0]; b = Math.min(PACE[i][1], end); if (b > a) total += (b - a) * PACE[i][2]; }
+    var need = clamp(p) * total;
+    for (i = 0; i < PACE.length; i++) {
+      a = PACE[i][0]; b = Math.min(PACE[i][1], end);
+      if (b <= a) continue;
+      var w = (b - a) * PACE[i][2];
+      if (need <= w) return a + need / PACE[i][2];
+      need -= w;
+    }
+    return end;
+  }
   // v8.2：速さの上限は外した（指を止めたのに鉛筆が動き続け、スクロールとずれて見えたため）。
   // 進む速さはスクロールの距離（上の配分と CSS の --hold）だけで決まり、指の動きにぴったり付いていく。
 
@@ -83,10 +103,18 @@
   }
 
   function apply(u) {
-    var t = duration ? (duration - 0.04) * clamp(u / PLAY_END) : 0;
+    var t = duration ? videoTime(u / PLAY_END) : 0;
     var k = ease((u - COPY_A) / (COPY_B - COPY_A));
-    if (stillT !== null) { t = parseFloat(stillT) || 0; k = stillK !== null ? clamp(parseFloat(stillK) || 0) : 0; }
+    if (stillT !== null) { t = parseFloat(stillT) || 0; k = stillK !== null ? clamp(parseFloat(stillK) || 0) : 0; kShown = k; }
     seek(t);
+    if (stillT === null) {
+      // 画面の動画が鉛筆の止まるコマに届いていない、または絵の切り替え中なら、見出しはまだ出さない
+      var penDone = duration && !video.seeking && video.currentTime >= (PEN_DONE[kind] || 12.35) - 0.03;
+      kGoal = penDone ? k : 0;
+      kShown += (kGoal - kShown) * 0.22;
+      if (Math.abs(kGoal - kShown) < 0.002) kShown = kGoal;
+      k = kShown;
+    }
     if (!geo) measure();
     var s = 1 - (1 - geo.s) * k;
     video.style.transform = 'translate3d(0,' + (geo.ty * k).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
@@ -118,7 +146,7 @@
     shown += (goal - shown) * follow;
     if (Math.abs(goal - shown) < 0.0005) shown = goal;
     apply(shown);
-    if (shown !== goal) raf = requestAnimationFrame(frame); else last = 0;
+    if (shown !== goal || kShown !== kGoal || video.seeking) raf = requestAnimationFrame(frame); else last = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
@@ -129,6 +157,7 @@
   apply(shown);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { geo = null; apply(shown); });
   window.addEventListener('scroll', kick, { passive: true });
+  video.addEventListener('seeked', kick);   // 絵が切り替わったら、見出しを出してよいか見直す
   var rt = 0;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
