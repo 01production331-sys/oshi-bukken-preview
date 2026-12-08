@@ -321,3 +321,74 @@ a.chip:hover{transform:scale(1.05);background:var(--paper)}
 .sns{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:2em;padding:3px 12px;transition:transform .18s,background .18s}
 .sns:hover{transform:scale(1.06);background:var(--paper)}
 .sns:active{transform:scale(.96)}
+
+/* ===== v12（2026-12-08）：A「余白と活字」＋ 5選は B「紙焼き写真」。デザイン確認用モックを本採用 ===== */
+/* --- オープニング：「今週の5選へ ↓」を細い罫線付きリンクとして最初から --- */
+.skip{
+  font-size:13px;letter-spacing:.06em;color:var(--ink);
+  border-bottom:0;padding:14px 6px;            /* 指で押せる余白（高さ約48px） */
+  right:clamp(10px,2.4vw,36px);bottom:clamp(8px,2.2vh,22px);
+  background:linear-gradient(var(--ink),var(--ink)) left calc(100% - 12px)/100% 1px no-repeat;  /* 細い罫線 */
+  z-index:3}
+.skip .arrow{margin-left:2px}
+.skip:hover{color:var(--green-ink);background-image:linear-gradient(var(--green-ink),var(--green-ink))}
+.skip:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:2px}
+
+/* --- 5選：何も操作していない紙面 --- */
+#picks .issue{margin-bottom:22px}
+.js #picks [data-rise],.js #picks .pick[data-rise] .body{opacity:1!important;transform:none!important}   /* 文字は最初から濃く */
+.js #picks .pick[data-rise] .ph{clip-path:none!important;opacity:1!important}
+.js #picks .pick[data-rise] .ph svg{transform:none!important}
+
+.picks{border-top:1px solid var(--line)}
+.pick a{
+  display:grid;column-gap:16px;row-gap:2px;align-items:start;
+  grid-template-columns:38% 1fr;
+  grid-template-areas:"ph num" "ph h3" "ph spec" "ph more";
+  grid-template-rows:auto auto auto 1fr;
+  padding:20px 0 22px;border-bottom:1px solid var(--hair);color:inherit}
+.pick:last-child a{border-bottom-color:var(--line)}
+.pick .body{display:contents}
+.pick .ph{grid-area:ph}
+.pick .num{grid-area:num;font-size:11.5px;letter-spacing:.16em;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.pick h3{grid-area:h3;margin:2px 0 6px;font-size:16px;line-height:1.6;color:var(--ink)}
+.pick .spec{grid-area:spec;color:var(--mute)}
+.pick .spec b{font-size:16px;letter-spacing:.01em}
+.pick .more{grid-area:more;margin-top:10px;align-self:start}
+
+/* 紙焼き写真：細い白縁＋ごく薄い影。浮くのは写真だけ */
+.pick .ph{
+  border-radius:2px;
+  box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(58,45,36,.07),0 1px 2px 5px rgba(58,45,36,.06),0 3px 8px 4px rgba(58,45,36,.05);
+  margin:6px;                                  /* 白縁のぶんの余白 */
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}
+.pick a:hover .ph,.pick a:focus-visible .ph{
+  transform:translateY(-3px);
+  box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(58,45,36,.06),0 4px 6px 5px rgba(58,45,36,.05),0 12px 22px 2px rgba(58,45,36,.09)}
+.pick a:active .ph{transform:translateY(1px);
+  box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(58,45,36,.09),0 0 1px 5px rgba(58,45,36,.08);transition-duration:.08s}
+.pick a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:2px}
+.pick a:hover h3{color:var(--ink)}           /* 見出しは動かさない・色も変えない */
+
+/* PC・タブレット：5件を縦にそろえて見比べる（番号｜写真｜一言と家賃｜詳しく） */
+@media (min-width:640px){
+  .pick a{grid-template-columns:76px 210px 1fr auto;column-gap:28px;
+    grid-template-areas:"num ph h3 more" "num ph spec more" "num ph . more";
+    grid-template-rows:auto auto 1fr;padding:26px 0}
+  .pick .num{font-size:12.5px;padding-top:7px;line-height:1.5}
+  .pick h3{font-size:19px;margin:0 0 10px;line-height:1.55}
+  .pick .spec b{font-size:18px}
+  .pick .more{margin-top:6px;white-space:nowrap}
+}
+@media (min-width:1100px){
+  .picks{grid-template-columns:none;gap:0;border-top:1px solid var(--line)}
+  .pick a{display:grid;padding:28px 0;border-bottom:1px solid var(--hair)}
+  .pick a{grid-template-columns:84px 208px 1fr auto;column-gap:36px}
+  .pick h3{font-size:20px}
+}
+
+/* 動きを減らす設定：新しく加えた移動は止める（影の濃淡だけ） */
+@media (prefers-reduced-motion:reduce){
+  .pick a:hover .ph,.pick a:focus-visible .ph,.pick a:active .ph{transform:none}
+}
+.pick a:hover .arrow{transform:none}   /* 写真以外は動かさない */
