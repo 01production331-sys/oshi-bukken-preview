@@ -392,3 +392,63 @@ a.chip:hover{transform:scale(1.05);background:var(--paper)}
   .pick a:hover .ph,.pick a:focus-visible .ph,.pick a:active .ph{transform:none}
 }
 .pick a:hover .arrow{transform:none}   /* 写真以外は動かさない */
+
+/* ===== v13（2026-12-08）：②ドロップダウン ⑤カードスタック ④タイプライター ⑥パララックス ⑦窓の光（モック2を採用） ===== */
+/* ④ タイプライター：号数だけ、一度だけ刻む（文字の場所は最初から確保して、行がずれない） */
+.tw-host{position:relative;display:inline-block}
+.tw-host.typing{color:transparent}
+.tw-type{position:absolute;left:0;top:0;white-space:nowrap;color:var(--mute)}
+.tw-type::after{content:"";display:inline-block;width:1px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--roof);animation:tw-caret .7s steps(1) infinite}
+@keyframes tw-caret{50%{opacity:0}}
+
+/* ⑤ カードスタック：過去の号が重なった紙の束 */
+.backissue{display:inline-flex;align-items:center;gap:12px}
+.stack{position:relative;display:block;width:46px;height:36px;flex:none}
+.stack i{position:absolute;inset:0;border-radius:2px;background:#fff;
+  box-shadow:0 0 0 1px rgba(58,45,36,.08),0 1px 3px rgba(58,45,36,.08);
+  transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.stack i::before{content:"";position:absolute;inset:3px;border-radius:1px;background:var(--t,#f3e6d1)}
+.stack i:nth-child(1){--t:#ebeedd;transform:translate(4px,-3px) rotate(4deg)}
+.stack i:nth-child(2){--t:#f5e8dc;transform:translate(2px,-1px) rotate(1.5deg)}
+.stack i:nth-child(3){--t:#f3e6d1;transform:rotate(-2deg)}
+.stack i:nth-child(3)::after{content:"No.01";position:absolute;left:6px;bottom:4px;font-size:8.5px;letter-spacing:.08em;color:var(--roof);font-weight:600}
+.backissue:hover .stack i:nth-child(1),.backissue:focus-within .stack i:nth-child(1){transform:translate(14px,-6px) rotate(10deg)}
+.backissue:hover .stack i:nth-child(2),.backissue:focus-within .stack i:nth-child(2){transform:translate(7px,-3px) rotate(4deg)}
+.backissue:hover .stack i:nth-child(3),.backissue:focus-within .stack i:nth-child(3){transform:translate(-2px,0) rotate(-4deg)}
+
+/* ⑥ パララックス：写真だけ、紙が机から少し浮いたぶんだけ遅れる（±3px） */
+.pick a .ph{transform:translate3d(0,calc(var(--py,0px) + var(--lift,0px)),0);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}
+.pick a:hover .ph,.pick a:focus-visible .ph{--lift:-3px;transform:translate3d(0,calc(var(--py,0px) + var(--lift,0px)),0)}
+.pick a:active .ph{--lift:1px;transform:translate3d(0,calc(var(--py,0px) + var(--lift,0px)),0)}
+
+/* ⑦ 窓の光：5選の紙面に、時間帯で位置と色が変わる光だまり */
+#picks{position:relative;isolation:isolate}
+#picks::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:background 1s ease}
+#picks.light-morning::before{background:radial-gradient(ellipse 55% 75% at 6% 0%,rgba(252,238,206,.75),rgba(252,238,206,0) 70%)}
+#picks.light-day::before{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(251,241,220,.7),rgba(251,241,220,0) 70%)}
+#picks.light-evening::before{background:radial-gradient(ellipse 55% 80% at 100% 35%,rgba(246,200,146,.42),rgba(246,200,146,0) 72%)}
+#picks.light-night::before{background:radial-gradient(ellipse 45% 55% at 4% 100%,rgba(244,205,140,.30),rgba(244,205,140,0) 70%)}
+
+/* ② ドロップダウン：絞り込みを「手帳の引き出し」にたたむ */
+.kb-tools{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.kb-top{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.kb-toggle{font:inherit;font-size:13.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.kb-toggle:hover{border-color:var(--green)}
+.kb-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.kb-toggle .n{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:1em;background:var(--green);color:#fff;font-size:11px;padding:0 5px}
+.kb-toggle .n[hidden]{display:none}
+.kb-toggle .chev{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s ease}
+.kb-toggle[aria-expanded=true] .chev{transform:translateY(1px) rotate(225deg)}
+.kb-drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.7,.2,1)}
+.kb-drawer>div{overflow:hidden}
+.kb-drawer.open{grid-template-rows:1fr}
+.kb-drawer .kb-row{border-top:1px solid var(--hair);padding-top:12px;opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease}
+.kb-drawer.open .kb-row{opacity:1;transform:none}
+.kb-drawer.open .kb-row:nth-child(2){transition-delay:.06s}
+.kb-drawer.open .kb-row:nth-child(3){transition-delay:.12s}
+.kb-bar{border-top:0;margin-top:12px;padding-top:0}
+
+@media (prefers-reduced-motion:reduce){
+  .pick a .ph,.pick a:hover .ph,.pick a:active .ph{transform:none!important}
+  .stack i{transition:none}
+}
