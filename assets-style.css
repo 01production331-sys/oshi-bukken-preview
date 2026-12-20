@@ -452,3 +452,29 @@ a.chip:hover{transform:scale(1.05);background:var(--paper)}
   .pick a .ph,.pick a:hover .ph,.pick a:active .ph{transform:none!important}
   .stack i{transition:none}
 }
+/* 運営者情報・プライバシーポリシー */
+.optable{width:100%;max-width:720px;border-collapse:collapse;margin:0 0 48px;font-size:14px}
+.optable th,.optable td{text-align:left;vertical-align:top;padding:14px 4px;border-bottom:1px solid var(--hair)}
+.optable th{width:38%;font-weight:600;color:var(--ink);padding-right:16px}
+.legal{max-width:720px;margin-bottom:80px}
+.legal h2{font-size:16px;margin:32px 0 8px}
+.legal ul{padding-left:1.2em}
+@media (max-width:560px){.optable th,.optable td{display:block;width:auto;padding:4px 0}.optable th{padding-top:14px;border:0}}
+
+/* ===== v15（2026-12-20）：不動産情報ボックス「緑のしおり」 =====
+   記事にカーソルを合わせたとき・キーボードで選んだとき・指で押したときだけ、
+   記事の左上（罫線の位置）から緑のしおりが数ミリ下りてくる。文字や罫線は動かさない。 */
+.kcard a{position:relative}
+.kcard a::before{content:"";position:absolute;left:2px;top:-1px;width:10px;height:17px;
+  background:linear-gradient(160deg,var(--green),var(--green2));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  transform:scaleY(0);transform-origin:top center;
+  transition:transform .26s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.kcard a:hover::before,.kcard a:focus-visible::before,.kcard a:active::before{transform:scaleY(1)}
+.kcard a:active::before{transition-duration:.12s}
+.kcard a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:2px}
+.kcard a:hover h3{color:var(--ink)}           /* 反応はしおりだけにして、見出しの色は変えない */
+@media (prefers-reduced-motion:reduce){
+  .kcard a::before{transform:none;opacity:0;transition:opacity .01s}
+  .kcard a:hover::before,.kcard a:focus-visible::before,.kcard a:active::before{opacity:1}
+}
