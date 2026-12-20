@@ -478,3 +478,77 @@ a.chip:hover{transform:scale(1.05);background:var(--paper)}
   .kcard a::before{transform:none;opacity:0;transition:opacity .01s}
   .kcard a:hover::before,.kcard a:focus-visible::before,.kcard a:active::before{opacity:1}
 }
+
+/* ===== v17（2026-12-20）：TikTokページ =====
+   サイト全体は「余白と活字」のまま、このページだけTikTokらしいポップな見た目にする。
+   site.json の tiktok.theme で dark（黒地＋ネオン）／pop（明るいポップ）を切り替え。tiktok.enabled=false で前の版に戻る。 */
+.nav .nav-tt{font-weight:700;color:var(--ink)}
+.nav .nav-tt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:2px;
+  background:#fe2c55;box-shadow:-2px -1px 0 #25f4ee}
+.nav .nav-tt[aria-current]::after{background:linear-gradient(90deg,#25f4ee,#fe2c55)}
+
+.tt-page{--tt-cyan:#25f4ee;--tt-pink:#fe2c55;position:relative;overflow:hidden;padding:8px 0 96px}
+.tt-head{position:relative;padding:28px 0 8px}
+.tt-title{margin:18px 0 0;line-height:1.05}
+.tt-title .tt-en{display:block;font-size:clamp(56px,13vw,132px);font-weight:900;letter-spacing:-.02em}
+.tt-title .tt-ja{display:block;margin-top:14px;font-size:clamp(18px,3.4vw,26px);font-weight:800;letter-spacing:.04em}
+.tt-lead{margin:18px 0 0;font-size:15px;line-height:1.9}
+.tt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:28px 0 0}
+.tt-follow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none;
+  padding:14px 22px;border-radius:999px;transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
+.tt-follow:hover{transform:translateY(-2px) rotate(-1deg)}
+.tt-follow:active{transform:translateY(1px)}
+.tt-sub{font-size:14px;text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0}
+.tt-sticker{position:absolute;margin:0;font-weight:900;font-size:13px;letter-spacing:.06em;padding:7px 14px;border-radius:999px;pointer-events:none}
+.tt-s1{right:4%;top:34px;transform:rotate(8deg)}
+.tt-s2{right:16%;top:96px;transform:rotate(-6deg)}
+.tt-stage{margin:44px 0 0;display:flex;justify-content:center}
+.tt-phone{list-style:none;border-radius:28px;padding:10px;max-width:340px;width:100%}
+.tt-phone-wide{max-width:780px}
+.tt-phone blockquote.tiktok-embed{margin:0!important;border:0}
+.tt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;width:100%;margin:0;padding:0}
+.tt-fallback{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 20px;text-align:center}
+.tt-fb-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:22px}
+.tt-fallback a{font-weight:800;font-size:18px;text-decoration:none}
+.tt-fb-note{font-size:12px;opacity:.7}
+.tt-note{margin:28px auto 0;max-width:640px;font-size:12px;line-height:1.8;text-align:center;opacity:.75}
+.tt-note a{color:inherit}
+
+/* 黒地＋ネオン */
+.tt-dark{background:#0d0d12;color:#f4f4f6}
+.tt-dark::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(254,44,85,.22),transparent 60%);pointer-events:none}
+.tt-dark::after{content:"";position:absolute;inset:auto auto -25% -15%;width:55vw;height:55vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,244,238,.18),transparent 60%);pointer-events:none}
+.tt-dark .wrap{position:relative;z-index:1}
+.tt-dark .crumbs,.tt-dark .crumbs a{color:#a9a9b3}
+.tt-dark .tt-en{color:#fff;text-shadow:-3px -2px 0 var(--tt-cyan),3px 2px 0 var(--tt-pink)}
+.tt-dark .tt-lead{color:#d6d6dc}
+.tt-dark .tt-follow{background:var(--tt-pink);color:#fff;box-shadow:-3px -3px 0 var(--tt-cyan)}
+.tt-dark .tt-follow:hover{box-shadow:-5px -4px 0 var(--tt-cyan)}
+.tt-dark .tt-sub{color:#fff}
+.tt-dark .tt-s1{background:var(--tt-cyan);color:#0d0d12}
+.tt-dark .tt-s2{background:#fff;color:#0d0d12;box-shadow:3px 3px 0 var(--tt-pink)}
+.tt-dark .tt-phone{background:#1b1b22;box-shadow:0 0 0 1px #2c2c36,-6px -6px 0 rgba(37,244,238,.55),6px 6px 0 rgba(254,44,85,.55)}
+.tt-dark .tt-fallback a{color:#fff}
+.tt-dark .tt-fb-icon{background:var(--tt-pink);color:#fff;box-shadow:-3px -3px 0 var(--tt-cyan)}
+
+/* 明るいポップ */
+.tt-pop{background:#fff8ef;color:var(--ink);
+  background-image:radial-gradient(rgba(254,44,85,.13) 1.4px,transparent 1.6px);background-size:22px 22px}
+.tt-pop .tt-en{color:var(--ink);text-shadow:-3px -2px 0 var(--tt-cyan),3px 2px 0 var(--tt-pink)}
+.tt-pop .tt-ja{display:inline-block;background:#fff;padding:4px 12px;border-radius:10px;box-shadow:3px 3px 0 var(--tt-cyan)}
+.tt-pop .tt-follow{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--tt-pink)}
+.tt-pop .tt-follow:hover{box-shadow:6px 5px 0 var(--tt-pink)}
+.tt-pop .tt-sub{color:var(--ink)}
+.tt-pop .tt-s1{background:var(--tt-pink);color:#fff}
+.tt-pop .tt-s2{background:var(--tt-cyan);color:var(--ink)}
+.tt-pop .tt-phone{background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--tt-cyan)}
+.tt-pop .tt-fallback a{color:var(--ink)}
+.tt-pop .tt-fb-icon{background:var(--tt-pink);color:#fff;box-shadow:3px 3px 0 var(--tt-cyan)}
+
+@media (max-width:640px){
+  .tt-s1{top:20px;right:2%}.tt-s2{display:none}
+  .tt-phone{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){.tt-follow,.tt-follow:hover,.tt-follow:active{transition:none;transform:none}}
