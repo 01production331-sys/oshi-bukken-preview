@@ -31,7 +31,9 @@
   var kShown = 0, kGoal = 0;
   // v8.4：表紙が開く区間（動画 1.05〜3.05 秒、実測）は、ほかの約2.6倍のスクロール距離を使ってゆっくり開く。
   // [動画の開始秒, 終了秒, 重み]。重みが大きいほど、同じだけ進むのに多くスクロールする。
-  var PACE = [[0, 1.05, 1], [1.05, 3.05, 2.6], [3.05, Infinity, 1]];
+  // v25（hero--quick）：表紙の区間の重みを半分にし、全体も短く（CSS の --hold を小さく）。
+  var QUICK = hero.classList.contains('hero--quick');
+  var PACE = [[0, 1.05, 1], [1.05, 3.05, QUICK ? 1.3 : 2.6], [3.05, Infinity, 1]];
   function videoTime(p) {          // p：動画区間のスクロール進み具合（0〜1）→ 動画の秒
     var end = duration - 0.04, total = 0, i, a, b;
     for (i = 0; i < PACE.length; i++) { a = PACE[i][0]; b = Math.min(PACE[i][1], end); if (b > a) total += (b - a) * PACE[i][2]; }
@@ -103,6 +105,7 @@
   }
 
   function apply(u) {
+    if (still) return;
     var t = duration ? videoTime(u / PLAY_END) : 0;
     var k = ease((u - COPY_A) / (COPY_B - COPY_A));
     if (stillT !== null) { t = parseFloat(stillT) || 0; k = stillK !== null ? clamp(parseFloat(stillK) || 0) : 0; kShown = k; }
@@ -121,6 +124,27 @@
     if (copy) copy.style.setProperty('--k', k.toFixed(3));
     hero.classList.toggle('scrolled', u > 0.03);
     hero.classList.toggle('done', k > 0.98);
+    if (QUICK && k > 0.98) { try { localStorage.setItem(SEEN, '1'); } catch (e) { /* 無視 */ } }
+  }
+
+  // v25：再訪問（最後まで見たことがある）・動画が読めないときは、静止画と見出しで始める。?op=1 で見直せる。
+  var still = false, SEEN = 'ob_op_seen';
+  function goStill() {
+    if (still) return; still = true;
+    hero.classList.add('static', 'done');
+    if (copy) copy.style.setProperty('--k', 1);
+    video.style.transform = '';
+    var k = pin.clientHeight > pin.clientWidth * 1.05 ? 'tall' : 'wide';
+    video.removeAttribute('src'); video.poster = video.getAttribute('data-' + k + '-poster');
+    var r = document.getElementById('hero-replay'); if (r) r.hidden = false;
+    window.removeEventListener('scroll', kick);
+  }
+  if (QUICK && !reduce) {
+    var seen = false;
+    try { seen = !q.get('op') && !!localStorage.getItem(SEEN); } catch (e) { /* 保存できない環境は毎回再生 */ }
+    if (seen) { goStill(); return; }
+    video.addEventListener('error', goStill);
+    setTimeout(function () { if (video.readyState < 1 || video.networkState === 3) goStill(); }, 8000);
   }
 
   if (reduce) {

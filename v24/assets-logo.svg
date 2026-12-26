@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">家のイラストが描かれたノートと鉛筆</title>
+  <defs>
+    <clipPath id="book-edge">
+      <path d="M0 0H1254V800H1069L837 1103V1254H0Z"/>
+    </clipPath>
+    <radialGradient id="paper" cx="40%" cy="40%" r="77%">
+      <stop stop-color="#fdf6e8"/>
+      <stop offset="1" stop-color="#fbf2e2"/>
+    </radialGradient>
+    <linearGradient id="spine" x2="100%" y2="0%">
+      <stop stop-color="#fbecd7"/>
+      <stop offset="1" stop-color="#f4dbb7"/>
+    </linearGradient>
+    <linearGradient id="bookmark" x2="85%" y2="100%">
+      <stop stop-color="#74916e"/>
+      <stop offset="1" stop-color="#7d9a77"/>
+    </linearGradient>
+    <linearGradient id="roof" x2="75%" y2="100%">
+      <stop stop-color="#a36c43"/>
+      <stop offset="1" stop-color="#a8724a"/>
+    </linearGradient>
+    <linearGradient id="shrub" x2="80%" y2="100%">
+      <stop stop-color="#a1b261"/>
+      <stop offset="1" stop-color="#98aa57"/>
+    </linearGradient>
+    <linearGradient id="pencil" gradientUnits="userSpaceOnUse" x1="934" y1="891" x2="1007" y2="960">
+      <stop stop-color="#f5bf60"/>
+      <stop offset="1" stop-color="#f3b858"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1254" height="1254" fill="#fdfdfd"/>
+  <g id="notebook" clip-path="url(#book-edge)">
+    <path fill="url(#spine)" d="M346 131H395V1038H256V220C256 171 296 131 346 131Z"/>
+    <path fill="url(#paper)" d="M380 131H917C967 131 1008 171 1008 221V999H307V202C307 162 338 131 380 131Z"/>
+    <path fill="#e2bf96" d="M322 971H1008V1102.5H322A65.75 65.75 0 0 1 322 971Z"/>
+    <path fill="url(#paper)" d="M324 998.5H1008V1075H324A38.25 38.25 0 0 1 324 998.5Z"/>
+    <path fill="url(#bookmark)" d="M378.5 131H505.5V272C505.5 280 498 284 491.5 279L447.5 246.5Q442 242 436.5 246.5L392.5 279C386 284 378.5 280 378.5 272Z"/>
+  </g>
+
+  <g id="house">
+    <path fill="url(#roof)" d="M419 542L617 383C638 366 662 367 682 381L737.5 424V394C737.5 380.5 747.5 369.5 761 369.5H791C804.5 369.5 815.5 380.5 815.5 394V477.5C815.5 483 816.5 486 821 489.5L893 545.5C905.8 555.5 908.3 574 898.1 587C887.8 600 869.5 601.9 856.5 591.8L662 440.2C654.7 434.2 647 434 639.5 439.8L456 586.8C443 597.5 424.6 596 414.8 583.4C405 570.8 407.1 551.8 419 542Z"/>
+    <path fill="url(#roof)" d="M533 637H634C640 637 644.5 641.5 644.5 647V832H522.8V647C522.8 641.5 527.3 637 533 637Z"/>
+    <ellipse cx="612.8" cy="721.8" rx="14.8" ry="18" fill="#fff7ea"/>
+    <g fill="url(#bookmark)">
+      <rect x="699.4" y="640.6" width="49.2" height="50.5" rx="6"/>
+      <rect x="761.1" y="640.6" width="49.2" height="50.5" rx="6"/>
+      <rect x="699.4" y="703.8" width="49.2" height="50.5" rx="6"/>
+      <rect x="761.1" y="703.8" width="49.2" height="50.5" rx="6"/>
+    </g>
+    <path fill="url(#shrub)" d="M384.5 820.9C365 802.3 367 765 396 756C405 728 438 719 458 746C479 743 494 761 483 786C491 795 493.5 809 488 820.9Z"/>
+    <rect x="343" y="820.9" width="567" height="23.1" rx="11.55" fill="#ebcda8"/>
+  </g>
+
+  <g id="pencil">
+    <path fill="#edcb97" d="M818 1037L890 1100C882 1115 858 1122 825 1138C804 1148 793 1148 786 1140C776 1130 785 1108 792 1089C798 1071 804 1050 818 1037Z"/>
+    <path fill="url(#pencil)" d="M818 1037L1048 792C1067 772 1094 772 1115 790C1138 810 1143 839 1122 861L887 1103L870 1091L835 1053Z"/>
+    <path fill="#fff5df" d="M1045 824C1056 808 1071 807 1085 819C1098 831 1101 851 1093 862C1085 874 1074 856 1066 851C1055 844 1034 838 1045 824Z"/>
+    <path fill="#fff4df" d="M824 1056C834 1042 852 1043 863 1053C876 1065 875 1081 870 1092L822 1115C817 1111 813 1107 809 1102C813 1085 817 1067 824 1056Z"/>
+    <path fill="#f3c780" d="M786 1106C799 1099 815 1106 825 1118C829 1123 831 1128 832 1134C812 1144 796 1151 786 1141C779 1134 780 1122 786 1106Z"/>
+  </g>
+</svg>

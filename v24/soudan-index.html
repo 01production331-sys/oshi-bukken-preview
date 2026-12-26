@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部屋探しの相談｜推し物件きろく</title>
+<meta name="description" content="見ていた物件や記事を引き継いで、部屋探しを相談できます。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="推し物件きろく">
+<meta property="og:title" content="部屋探しの相談｜推し物件きろく">
+<meta property="og:description" content="見ていた物件や記事を引き継いで、部屋探しを相談できます。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfdfd">
+<link rel="icon" href="assets-favicon.ico" sizes="48x48">
+<link rel="icon" href="assets-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets-apple-touch-icon.png">
+<link rel="stylesheet" href="assets-style.css?v=956fdd65">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets-logo-header.png" alt="推し物件きろく" width="396" height="120"></a>
+<nav class="nav" aria-label="メイン"><a href="index.html">ホーム</a><a href="bukken-index.html">物件</a><a href="box-index.html">情報ボックス</a><a class="pill" href="soudan-index.html" aria-current="page">相談</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><div class="page-head"><p class="crumbs"><a href="index.html">トップ</a> ／ 部屋探しの相談</p>
+<h1 class="sec"><span class="en">Consult</span><span class="ja">部屋探しの相談</span></h1>
+<p class="sub">見ていた物件や記事を引き継いで、相談内容をまとめます。送る前に、文面をここで確認できます。</p></div>
+<section class="cs-line" aria-label="LINEで相談">
+<div class="cs-line-txt"><p class="cs-line-k">LINE</p><h2>すぐ相談したい方はこちら</h2>
+<p>公式LINEのトークで、そのまま相談できます。返信の目安：24時間以内。</p></div>
+<a class="btn cs-line-btn" href="https://lin.ee/UK8CWeQ" target="_blank" rel="noopener">LINEで相談する <span class="arrow">→</span></a>
+</section>
+<p class="cs-guide"><span class="cs-guide-ic" aria-hidden="true">📋</span><span>下の選択肢を埋めるだけで、相談文が自動でできるよ！<br>プレビューの文章をそのままコピーして、LINEに貼るだけ。</span></p>
+<div class="consult">
+<form id="consult-form" novalidate>
+<div class="from" id="from"><div class="k">相談のもと</div><div class="v" id="from-v">指定なし（トップや目次から開いた相談）</div></div>
+<label class="field"><span>相談の種類</span><select id="f-type">
+<option value="vacancy">この物件の空室・内見を相談する</option>
+<option value="similar">この部屋に似た物件を探してほしい</option>
+<option value="area">エリアや条件から相談する</option></select></label>
+<label class="field"><span>お名前<i>ニックネーム可</i></span><input id="f-name" autocomplete="nickname" placeholder="例：そら"></label>
+<label class="field"><span>希望エリア</span><select id="f-area"><option value="">選んでください</option><option>渋谷・目黒・世田谷</option><option>新宿・中野・杉並</option><option>港・品川・大田</option><option>千代田・中央・文京</option><option>豊島・板橋・練馬</option><option>北・荒川・足立・葛飾</option><option>台東・墨田・江東・江戸川</option><option>23区ならどこでも</option><option>23区外・その他</option></select></label>
+<label class="field"><span>駅・路線<i>任意</i></span><input id="f-station" placeholder="例：京王線、渋谷まで20分以内"></label>
+<label class="field"><span>家賃の上限<i>管理費込み</i></span><select id="f-budget"><option value="">選んでください</option><option>8万円まで</option><option>9万円まで</option><option>10万円まで</option><option>11万円まで</option><option>12万円まで</option><option>13万円まで</option><option>14万円まで</option><option>15万円まで</option><option>15万円より上</option><option>家賃は相談したい</option></select></label>
+<fieldset class="field"><legend><span>間取り<i>いくつでも</i></span></legend><div class="cchips"><label class="cchip"><input type="checkbox" name="lay" value="1R"><span>1R</span></label><label class="cchip"><input type="checkbox" name="lay" value="1K"><span>1K</span></label><label class="cchip"><input type="checkbox" name="lay" value="1DK"><span>1DK</span></label><label class="cchip"><input type="checkbox" name="lay" value="1LDK"><span>1LDK</span></label><label class="cchip"><input type="checkbox" name="lay" value="2K・2DK以上"><span>2K・2DK以上</span></label><label class="cchip"><input type="checkbox" name="lay" value="こだわらない"><span>こだわらない</span></label></div></fieldset>
+<fieldset class="field"><legend><span>入居したい時期</span></legend><div class="cchips">
+<label class="cchip cchip--date"><input type="radio" name="when" value="date"><span>📅 日付で選ぶ<input type="date" id="f-date" aria-label="入居したい日"></span></label>
+<label class="cchip"><input type="radio" name="when" value="なるべく早く"><span>なるべく早く</span></label>
+<label class="cchip"><input type="radio" name="when" value="時期は相談したい"><span>時期は相談したい</span></label>
+</div></fieldset>
+<label class="field"><span>こだわり・質問<i>任意</i></span><textarea id="f-note" rows="4" placeholder="例：窓辺に机を置きたい。駅から10分以内。"></textarea></label>
+</form>
+<div class="preview" aria-live="polite">
+<h2 class="sec" style="margin-bottom:14px"><span class="en" style="font-size:20px">Preview</span><span class="ja">送られる文面の確認</span></h2>
+<pre id="preview"></pre>
+<div class="actions"><button class="btn btn--ghost" type="button" id="copy">文面をコピー</button><a class="btn" href="https://lin.ee/UK8CWeQ" target="_blank" rel="noopener">LINEで相談する <span class="arrow">→</span></a><span id="copied" class="mute" style="font-size:12.5px"></span></div>
+<p class="warn">コピーした文面を、LINEのトークに貼り付けて送ってください。</p>
+<div class="desk"><h2>相談窓口</h2>
+<p class="mute" style="font-size:13.5px;margin:0 0 10px">担当：<b>未設定</b>（本番で担当者の名前と顔写真を掲載）</p>
+<ol><li>相談内容を受け取る</li><li>担当が内容を確認し、空室状況や候補を調べる</li><li>担当から返信し、内見や次の進め方を相談する</li></ol>
+<p class="mute" style="font-size:13px;margin:10px 0 0">受付窓口：<a href="https://lin.ee/UK8CWeQ" target="_blank" rel="noopener">LINE</a>・Instagram DM</p><p class="mute" style="font-size:13px;margin:4px 0 0">返信の目安：24時間以内</p></div>
+</div>
+</div></div>
+<script type="application/json" id="consult-data">{"catalog": {"OB-001": {"label": "No.001 ひだまり台の窓辺の1K", "sub": "掲載番号 OB-001｜朝の光が入る、机ひとつ分の窓辺", "status": "open"}, "OB-002": {"label": "No.002 あかり坂の台所が明るい1DK", "sub": "掲載番号 OB-002｜台所の窓から、坂の上の夕焼けが見える", "status": "open"}, "OB-003": {"label": "No.003 こもれび公園前の1LDK", "sub": "掲載番号 OB-003｜ベランダの先が、公園の桜並木", "status": "open"}, "OB-004": {"label": "No.004 みずべ通りの天井の高いワンルーム", "sub": "掲載番号 OB-004｜天井が高くて、本棚が似合う白い壁", "status": "closed"}, "OB-005": {"label": "No.005 ゆうなぎの土間つき2K", "sub": "掲載番号 OB-005｜玄関を開けると、土間が小さなアトリエになる", "status": "open"}, "K-001": {"label": "普通借家と定期借家、契約のちがいは「更新」にある", "sub": "不動産情報ボックス｜不動産の法律・契約"}, "C-001": {"label": "写真で気に入った部屋、内見でどこを見る？", "sub": "不動産情報ボックス｜賃貸・お部屋探し"}, "K-002": {"label": "不動産証券化のしくみを、一棟のマンションでたどる", "sub": "不動産情報ボックス｜不動産金融・証券化"}, "K-003": {"label": "家賃はこれから上がる？　数字を見る前に決めておくこと", "sub": "不動産情報ボックス｜不動産市場・賃料動向"}, "C-002": {"label": "通勤は、時間より「乗り換え」で考える？", "sub": "不動産情報ボックス｜賃貸・お部屋探し"}, "C-003": {"label": "窓の向きは、何を基準に選ぶ？", "sub": "不動産情報ボックス｜賃貸・お部屋探し"}, "T-hidamari": {"label": "ひだまり台｜改札から、窓辺の部屋までの道", "sub": "不動産情報ボックス｜エリア・街・沿線"}, "T-akarizaka": {"label": "あかり坂｜坂の上の商店街と、夕焼けの台所", "sub": "不動産情報ボックス｜エリア・街・沿線"}}, "oa": ""}</script>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div><b class="oshi">推し</b>物件きろく<br>公開プレビュー。掲載している物件・写真・相談窓口はすべて架空の見本です。<p class="sns-row"><a class="sns" href="https://www.tiktok.com/@oshi_bukkenn_record" target="_blank" rel="noopener">TikTok<span class="arrow" aria-hidden="true">↗</span></a></p></div>
+<nav aria-label="フッター"><a href="index.html">トップ</a><a href="picks-index.html">過去の号</a><a href="bukken-index.html">物件の記録</a><a href="box-index.html">不動産情報ボックス</a><a href="soudan-index.html">部屋探しの相談</a><a href="about-index.html">運営者情報</a><a href="privacy-index.html">プライバシーポリシー</a></nav>
+</div></footer>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('consult-data').textContent),CATALOG=D.catalog;
+var LABEL={vacancy:'この物件の空室・内見を相談',similar:'この部屋に似た物件を探してほしい',area:'エリアや条件から相談'};
+var STATUS={open:'募集中',applied:'申込あり',closed:'募集終了',unknown:'募集状況 未確認'};
+var q=new URLSearchParams(location.search),ref=q.get('ref'),type=q.get('type');
+var item=ref&&CATALOG[ref]?CATALOG[ref]:null;
+var $=function(id){return document.getElementById(id)};
+var form=$('consult-form');
+if(item){$('from-v').innerHTML='';var b=document.createElement('span');b.textContent=item.label;var s=document.createElement('small');s.textContent=item.sub+(item.status?'｜'+STATUS[item.status]:'');$('from-v').append(b,s);}
+if(type&&LABEL[type])$('f-type').value=type;else if(!item)$('f-type').value='area';
+var d=new Date();$('f-date').min=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+var NA='（未記入）';
+function v(id){return $(id).value.trim()||NA}
+function when(){
+ var r=form.querySelector('input[name=when]:checked');if(!r)return NA;
+ if(r.value!=='date')return r.value;
+ var x=$('f-date').value;if(!x)return '日付で選ぶ（未選択）';
+ var p=x.split('-');return p[0]+'年'+(+p[1])+'月'+(+p[2])+'日ごろ';
+}
+function render(){
+ var lines=['【推し物件きろくから相談】','相談の種類：'+LABEL[$('f-type').value]];
+ if(item)lines.push('見ていたページ：'+item.label,(ref.indexOf('OB-')===0?'掲載番号：'+ref:'記事：'+item.sub));
+ var area=$('f-area').value,st=$('f-station').value.trim();
+ var lay=[].map.call(form.querySelectorAll('input[name=lay]:checked'),function(c){return c.value}).join('・');
+ lines.push('お名前：'+v('f-name'),'希望エリア：'+((area||NA)+(st?'（'+st+'）':'')),'家賃の上限：'+($('f-budget').value||NA),
+  '間取り：'+(lay||NA),'入居したい時期：'+when(),'こだわり・質問：'+v('f-note'));
+ var t=lines.join('\n');$('preview').textContent=t;
+ if(D.oa&&$('line'))$('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(D.oa)+'/?'+encodeURIComponent(t);
+}
+$('f-date').addEventListener('input',function(){form.querySelector('input[name=when][value=date]').checked=true});
+$('f-date').addEventListener('click',function(){form.querySelector('input[name=when][value=date]').checked=true;render()});
+form.addEventListener('input',render);form.addEventListener('change',render);
+$('copy').addEventListener('click',function(){
+ var t=$('preview').textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('copied').textContent='コピーしました'},function(){$('copied').textContent='コピーできませんでした。文面を選択してコピーしてください'});
+});
+render();
+})();
+</script>
+</body>
+</html>
